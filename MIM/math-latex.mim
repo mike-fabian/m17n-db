@@ -532,7 +532,7 @@ you don't have to turn off this input method to input normal ASCII characters.")
     ("ni"                  "∋")
     ("not\\ni"             "∌")
     ("smallni"             "∍")          ; latex.txt: second \ni
-    ("blacksquare"         "∎")
+    ("blacksquare"         "▪")
     ("prod"                "∏")
     ("amalg"               "⨿")
     ("coprod"              "∐")

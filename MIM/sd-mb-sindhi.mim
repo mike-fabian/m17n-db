@@ -1,0 +1,201 @@
+;; sd-mb-sindhi.mim -- Sindhi input method (M.B. Sindhi layout)
+;; Copyright (C) 2026  Naeem Ur Rahman Pechuho
+
+;; This file is part of the m17n database; a sub-part of the m17n
+;; library.
+
+;; The m17n library is free software; you can redistribute it and/or
+;; modify it under the terms of the GNU Lesser General Public License
+;; as published by the Free Software Foundation; either version 2.1 of
+;; the License, or (at your option) any later version.
+
+;; The m17n library is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;; Lesser General Public License for more details.
+
+;; You should have received a copy of the GNU Lesser General Public
+;; License along with the m17n library; if not, write to the Free
+;; Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+;; Boston, MA 02110-1301, USA.
+
+(input-method sd mb-sindhi)
+
+(description (_ "Sindhi input method for the M.B. Sindhi keyboard layout
+(MB Sindhi SK 2.0), designed by Abdul-Majid Bhurgri
+(http://www.bhurgri.com).
+
+Keys follow their position on a US QWERTY keyboard.
+The third level is typed with the Right Alt (AltGr) key.
+Some keys insert two characters with one key press,
+for example Shift+3 inserts U+0621 U+0650 and
+Shift+G inserts U+06AF U+0647."))
+
+(title "MB")
+
+;; Keys are read as US QWERTY positions.
+;; The third level is typed with the Right Alt (AltGr) key.  Every
+;; third-level rule is given twice: with G- for setups where Right Alt
+;; is ISO_Level3_Shift (the usual case), and with A- for setups where
+;; Right Alt acts as an ordinary Alt key.
+;; Visible characters are written directly as strings.  Combining
+;; marks and invisible characters are written as hexadecimal code
+;; points.  Each rule has the Unicode name in a comment.
+
+(map
+ (trans
+
+  ;; ===== Number row =====
+  ("`" "’")                          ;; U+2019 RIGHT SINGLE QUOTATION MARK
+  ("~" "‘")                          ;; U+2018 LEFT SINGLE QUOTATION MARK
+  ("@" 0x0670)                       ;; U+0670 ARABIC LETTER SUPERSCRIPT ALEF
+  ("#" 0x0621 0x0650)                ;; U+0621 ARABIC LETTER HAMZA + U+0650 ARABIC KASRA
+  ("$" 0x0621 0x064E)                ;; U+0621 ARABIC LETTER HAMZA + U+064E ARABIC FATHA
+  ("%" 0x0621 0x064F)                ;; U+0621 ARABIC LETTER HAMZA + U+064F ARABIC DAMMA
+  ("^" 0x0621 0x064C)                ;; U+0621 ARABIC LETTER HAMZA + U+064C ARABIC DAMMATAN
+  ("&" "۽")                          ;; U+06FD ARABIC SIGN SINDHI AMPERSAND
+  ("(" ")")                          ;; U+0029 RIGHT PARENTHESIS
+  (")" "(")                          ;; U+0028 LEFT PARENTHESIS
+  ("-" "ڏ")                          ;; U+068F ARABIC LETTER DAL WITH THREE DOTS ABOVE DOWNWARDS
+  ("=" "ڌ")                          ;; U+068C ARABIC LETTER DAHAL
+  ("+" "=")                          ;; U+003D EQUALS SIGN
+
+  ;; ===== Top row =====
+  ("q" "ق")                          ;; U+0642 ARABIC LETTER QAF
+  ("Q" 0x064E)                       ;; U+064E ARABIC FATHA
+  ("w" "ص")                          ;; U+0635 ARABIC LETTER SAD
+  ("W" "ض")                          ;; U+0636 ARABIC LETTER DAD
+  ("e" "ي")                          ;; U+064A ARABIC LETTER YEH
+  ("E" 0x0650)                       ;; U+0650 ARABIC KASRA
+  ("r" "ر")                          ;; U+0631 ARABIC LETTER REH
+  ("R" "ڙ")                          ;; U+0699 ARABIC LETTER REH WITH FOUR DOTS ABOVE
+  ("t" "ت")                          ;; U+062A ARABIC LETTER TEH
+  ("T" "ٽ")                          ;; U+067D ARABIC LETTER TEH WITH THREE DOTS ABOVE DOWNWARDS
+  ("y" "ٿ")                          ;; U+067F ARABIC LETTER TEHEH
+  ("Y" "ث")                          ;; U+062B ARABIC LETTER THEH
+  ("u" "ع")                          ;; U+0639 ARABIC LETTER AIN
+  ("U" "غ")                          ;; U+063A ARABIC LETTER GHAIN
+  ("i" "ڳ")                          ;; U+06B3 ARABIC LETTER GUEH
+  ("I" "ہ")                          ;; U+06C1 ARABIC LETTER HEH GOAL
+  ("o" "و")                          ;; U+0648 ARABIC LETTER WAW
+  ("O" 0x064F)                       ;; U+064F ARABIC DAMMA
+  ("p" "پ")                          ;; U+067E ARABIC LETTER PEH
+  ("P" "ڦ")                          ;; U+06A6 ARABIC LETTER PEHEH
+  ("[" "ڇ")                          ;; U+0687 ARABIC LETTER TCHEHEH
+  ("{" "ڃ")                          ;; U+0683 ARABIC LETTER NYEH
+  ("]" "چ")                          ;; U+0686 ARABIC LETTER TCHEH
+  ("}" "ڄ")                          ;; U+0684 ARABIC LETTER DYEH
+
+  ;; ===== Home row =====
+  ("a" "ا")                          ;; U+0627 ARABIC LETTER ALEF
+  ("A" "آ")                          ;; U+0622 ARABIC LETTER ALEF WITH MADDA ABOVE
+  ("s" "س")                          ;; U+0633 ARABIC LETTER SEEN
+  ("S" "ش")                          ;; U+0634 ARABIC LETTER SHEEN
+  ("d" "د")                          ;; U+062F ARABIC LETTER DAL
+  ("D" "ڊ")                          ;; U+068A ARABIC LETTER DAL WITH DOT BELOW
+  ("f" "ف")                          ;; U+0641 ARABIC LETTER FEH
+  ("F" "ڦ")                          ;; U+06A6 ARABIC LETTER PEHEH
+  ("g" "گ")                          ;; U+06AF ARABIC LETTER GAF
+  ("G" "گه")                         ;; U+06AF ARABIC LETTER GAF + U+0647 ARABIC LETTER HEH
+  ("h" "ھ")                          ;; U+06BE ARABIC LETTER HEH DOACHASHMEE
+  ("H" "ح")                          ;; U+062D ARABIC LETTER HAH
+  ("j" "ج")                          ;; U+062C ARABIC LETTER JEEM
+  ("J" "جه")                         ;; U+062C ARABIC LETTER JEEM + U+0647 ARABIC LETTER HEH
+  ("k" "ڪ")                          ;; U+06AA ARABIC LETTER SWASH KAF
+  ("K" 0x06E1)                       ;; U+06E1 ARABIC SMALL HIGH DOTLESS HEAD OF KHAH
+  ("l" "ل")                          ;; U+0644 ARABIC LETTER LAM
+  ("L" ":")                          ;; U+003A COLON
+  (";" "ک")                          ;; U+06A9 ARABIC LETTER KEHEH
+  (":" "؛")                          ;; U+061B ARABIC SEMICOLON
+  ("'" "ڱ")                          ;; U+06B1 ARABIC LETTER NGOEH
+  ("\"" "ـ")                         ;; U+0640 ARABIC TATWEEL
+  ("\\" "ڍ")                         ;; U+068D ARABIC LETTER DDAHAL
+  ("|" "ٺ")                          ;; U+067A ARABIC LETTER TTEHEH
+
+  ;; ===== Bottom row =====
+  ("z" "ز")                          ;; U+0632 ARABIC LETTER ZAIN
+  ("Z" "ذ")                          ;; U+0630 ARABIC LETTER THAL
+  ("x" "خ")                          ;; U+062E ARABIC LETTER KHAH
+  ("X" 0x0651)                       ;; U+0651 ARABIC SHADDA
+  ("c" "ط")                          ;; U+0637 ARABIC LETTER TAH
+  ("C" "ظ")                          ;; U+0638 ARABIC LETTER ZAH
+  ("v" "ڀ")                          ;; U+0680 ARABIC LETTER BEHEH
+  ("V" "ء")                          ;; U+0621 ARABIC LETTER HAMZA
+  ("b" "ب")                          ;; U+0628 ARABIC LETTER BEH
+  ("B" "ٻ")                          ;; U+067B ARABIC LETTER BEEH
+  ("n" "ن")                          ;; U+0646 ARABIC LETTER NOON
+  ("N" "ڻ")                          ;; U+06BB ARABIC LETTER RNOON
+  ("m" "م")                          ;; U+0645 ARABIC LETTER MEEM
+  ("M" "۾")                          ;; U+06FE ARABIC SIGN SINDHI POSTPOSITION MEN
+  ("," "،")                          ;; U+060C ARABIC COMMA
+  ("<" "“")                          ;; U+201C LEFT DOUBLE QUOTATION MARK
+  (">" "”")                          ;; U+201D RIGHT DOUBLE QUOTATION MARK
+  ("/" "ئ")                          ;; U+0626 ARABIC LETTER YEH WITH HAMZA ABOVE
+  ("?" "؟")                          ;; U+061F ARABIC QUESTION MARK
+
+  ;; ===== Third level: AltGr (Right Alt) =====
+
+  ;; Number row
+  ((G-`) "`") ((A-`) "`")            ;; U+0060 GRAVE ACCENT
+  ((G-1) "۱") ((A-1) "۱")            ;; U+06F1 EXTENDED ARABIC-INDIC DIGIT ONE
+  ((G-2) "۲") ((A-2) "۲")            ;; U+06F2 EXTENDED ARABIC-INDIC DIGIT TWO
+  ((G-3) "۳") ((A-3) "۳")            ;; U+06F3 EXTENDED ARABIC-INDIC DIGIT THREE
+  ((G-4) "۴") ((A-4) "۴")            ;; U+06F4 EXTENDED ARABIC-INDIC DIGIT FOUR
+  ((G-5) "۵") ((A-5) "۵")            ;; U+06F5 EXTENDED ARABIC-INDIC DIGIT FIVE
+  ((G-6) "٦") ((A-6) "٦")            ;; U+0666 ARABIC-INDIC DIGIT SIX
+  ((G-7) "۷") ((A-7) "۷")            ;; U+06F7 EXTENDED ARABIC-INDIC DIGIT SEVEN
+  ((G-8) "۸") ((A-8) "۸")            ;; U+06F8 EXTENDED ARABIC-INDIC DIGIT EIGHT
+  ((G-9) "۹") ((A-9) "۹")            ;; U+06F9 EXTENDED ARABIC-INDIC DIGIT NINE
+  ((G-0) "۰") ((A-0) "۰")            ;; U+06F0 EXTENDED ARABIC-INDIC DIGIT ZERO
+  ((G--) 0x0652) ((A--) 0x0652)      ;; U+0652 ARABIC SUKUN
+  ((G-=) "۔") ((A-=) "۔")            ;; U+06D4 ARABIC FULL STOP
+
+  ;; Top row
+  ((G-q) 0x064B) ((A-q) 0x064B)      ;; U+064B ARABIC FATHATAN
+  ((G-w) "ﷺ") ((A-w) "ﷺ")            ;; U+FDFA ARABIC LIGATURE SALLALLAHOU ALAYHE WASALLAM
+  ((G-e) 0x0656) ((A-e) 0x0656)      ;; U+0656 ARABIC SUBSCRIPT ALEF
+  ((G-r) 0x0612) ((A-r) 0x0612)      ;; U+0612 ARABIC SIGN RAHMATULLAH ALAYHE
+  ((G-t) "ة") ((A-t) "ة")            ;; U+0629 ARABIC LETTER TEH MARBUTA
+  ((G-y) 0x0610) ((A-y) 0x0610)      ;; U+0610 ARABIC SIGN SALLALLAHOU ALAYHE WASSALLAM
+  ((G-u) 0x0611) ((A-u) 0x0611)      ;; U+0611 ARABIC SIGN ALAYHE ASSALLAM
+  ((G-i) 0x0613) ((A-i) 0x0613)      ;; U+0613 ARABIC SIGN RADI ALLAHOU ANHU
+  ((G-o) 0x0657) ((A-o) 0x0657)      ;; U+0657 ARABIC INVERTED DAMMA
+  ((G-p) 0x064C) ((A-p) 0x064C)      ;; U+064C ARABIC DAMMATAN
+  ((G-[) "]") ((A-[) "]")            ;; U+005D RIGHT SQUARE BRACKET
+  ((G-]) "[") ((A-]) "[")            ;; U+005B LEFT SQUARE BRACKET
+
+  ;; Home row
+  ((G-a) "ى") ((A-a) "ى")            ;; U+0649 ARABIC LETTER ALEF MAKSURA
+  ((G-s) 0x064D) ((A-s) 0x064D)      ;; U+064D ARABIC KASRATAN
+  ((G-d) "#") ((A-d) "#")            ;; U+0023 NUMBER SIGN
+  ((G-f) "$") ((A-f) "$")            ;; U+0024 DOLLAR SIGN
+  ((G-g) "%") ((A-g) "%")            ;; U+0025 PERCENT SIGN
+  ((G-h) "ه") ((A-h) "ه")            ;; U+0647 ARABIC LETTER HEH
+  ((G-j) 0x200F 0x0040) ((A-j) 0x200F 0x0040) ;; U+200F RIGHT-TO-LEFT MARK + U+0040 COMMERCIAL AT
+  ((G-k) "&") ((A-k) "&")            ;; U+0026 AMPERSAND
+  ((G-l) "+") ((A-l) "+")            ;; U+002B PLUS SIGN
+  ((G-\;) "-") ((A-\;) "-")          ;; U+002D HYPHEN-MINUS
+  ((G-') 0x0653) ((A-') 0x0653)      ;; U+0653 ARABIC MADDAH ABOVE
+  ((G-\\) "\\") ((A-\\) "\\")        ;; U+005C REVERSE SOLIDUS
+
+  ;; Bottom row
+  ((G-z) "~") ((A-z) "~")            ;; U+007E TILDE
+  ((G-x) "٪") ((A-x) "٪")            ;; U+066A ARABIC PERCENT SIGN
+  ((G-c) "…") ((A-c) "…")            ;; U+2026 HORIZONTAL ELLIPSIS
+  ((G-v) "ؤ") ((A-v) "ؤ")            ;; U+0624 ARABIC LETTER WAW WITH HAMZA ABOVE
+  ((G-b) "﷽") ((A-b) "﷽")            ;; U+FDFD ARABIC LIGATURE BISMILLAH AR-RAHMAN AR-RAHEEM
+  ((G-n) "ﷲ") ((A-n) "ﷲ")            ;; U+FDF2 ARABIC LIGATURE ALLAH ISOLATED FORM
+  ((G-m) "ﷴ") ((A-m) "ﷴ")            ;; U+FDF4 ARABIC LIGATURE MOHAMMAD ISOLATED FORM
+  ((G-,) ">") ((A-,) ">")            ;; U+003E GREATER-THAN SIGN
+  ((G-.) "<") ((A-.) "<")            ;; U+003C LESS-THAN SIGN
+  ((G-/) "/") ((A-/) "/")            ;; U+002F SOLIDUS
+
+ ))
+
+(state
+ (init (trans)))
+
+;; Local Variables:
+;; coding: utf-8
+;; mode: emacs-lisp
+;; End:

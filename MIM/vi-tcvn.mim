@@ -91,9 +91,11 @@ If the value is 1, Backspace key undoes the previous key
  (init
   ;; Initialize variables.  C is the initial consonant.  V-N is the
   ;; (N-1)th vowel from the last.  C-AFTER-V is a number of consonants
-  ;; typed after vowel.  NST is 1 iff surrounding text is not supported.
+  ;; typed after vowel.  NST is 1, as without surrounding text, so the
+  ;; initial stays in the preedit: a Google Sheets cell that is not
+  ;; editing yet drops a commit that comes before the preedit.
   (t (set C @-1) (set V-1 0) (set V-2 0) (set V-3 0) (set C-AFTER-V 0)
-     (set SELECT 0) (set NST (= @-0 -2)))
+     (set SELECT 0) (set NST 1))
 
   (consonant (set C @-1) (cond (NST (shift after-c))))
   (consonant-ext (set C @-1) (cond (NST (shift after-c))))

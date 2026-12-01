@@ -315,6 +315,8 @@ If the value is 1, Backspace key undoes the previous key
   ;; C2 is 1 once a second initial consonant is typed.
   (consonant (check-initial)
 	     (cond (BAD (shift temporary-escape)) (1 (set C @-1) (set C2 1))))
+  ;; dd after another initial still gives đ (sđt, vnđ).
+  (consonant-ext (set C @-1) (set C2 1))
   (consonant-or-tone-mark
    (check-initial)
    (cond ((| (= @-1 ?f) (= @-1 ?j) (= @-1 ?z) ; Invalid in initial consonants
@@ -363,6 +365,11 @@ If the value is 1, Backspace key undoes the previous key
 		   (V-2 (set V-1 V-2) (set V-2 0)
 			(cond ((> TPLACE 1) (set SELECT 0)))
 			(handle-mark))
+		   ;; Keep an initial that is still in the preedit, so a late
+		   ;; d can still change it (di, Backspace, ed gives đe).
+		   ((& IC (| NST DPRE))
+		    (set V-1 0) (set V-2 0) (set V-3 0) (set C-AFTER-V 0)
+		    (set SELECT 0) (set STOP 0) (shift after-c))
 		   (1 (set KEEP-BSEEN 1) (shift init)))))
 
  ;; The state shifted to when a consonant is typed after a vowel.

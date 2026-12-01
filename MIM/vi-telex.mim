@@ -204,11 +204,12 @@ If the value is 1, Backspace key undoes the previous key
   (move @<)
   (cond ((| NST DPRE D-MOVED) (move @+)))
   (set P @-1) (set Q @-2)
-  ;; A letter before the d means it is not the initial; punctuation such
-  ;; as a curly quote or a dash does not.
+  ;; With the initial committed, a letter before the d means it is not
+  ;; the initial; punctuation such as a curly quote or a dash does not.
+  ;; An initial in the preedit starts the word, so nothing before it counts.
   (letter-q)
   ;; No Vietnamese initial is d or đ and another consonant (dried, dndid).
-  (cond ((| (& (! DPRE) QL) C2)
+  (cond ((| (& (! (| NST DPRE)) QL) C2)
 	 (move @>) (restore-keys))
 	((| (= P ?d) (= P ?D))
 	 (cond ((! (| NST DPRE)) (set D-MOVED P)))
@@ -281,11 +282,13 @@ If the value is 1, Backspace key undoes the previous key
  (init
   ;; Initialize variables.  C is the initial consonant.  V-N is the
   ;; (N-1)th vowel from the last.  C-AFTER-V is a number of consonants
-  ;; typed after vowel.  NST is 1 iff surrounding text is not supported.
+  ;; typed after vowel.  NST is 1, as without surrounding text, so the
+  ;; initial stays in the preedit: a Google Sheets cell that is not
+  ;; editing yet drops a commit that comes before the preedit.
   ;; IC is 1 when C holds an initial consonant typed in this word.
   (t (set V-1 0) (set V-2 0) (set V-3 0) (set C-AFTER-V 0)
      (set SELECT 0) (set STOP 0) (set D-MOVED 0) (set DPRE 0) (set C2 0)
-     (set NST (= @-0 -2))
+     (set NST 1)
      ;; Backspace may have emptied the word without ending it; the
      ;; initial consonants typed so far then still count.
      (cond ((! KEEP-BSEEN) (set C @-1) (set IC 0) (set BSEEN 0)))

@@ -38,7 +38,7 @@ Bengali, aiming to be the fastest typing method available for the language.
    the fingertips within the central keyboard area.
 5. Uses a *modifier technique* to type all characters without using SHIFT.
 6. Utilizes *key sequences* to incorporate various extra characters that
-would otherwise be impossible on fixed layouts.
+   would otherwise be impossible on fixed layouts.
 7. Utilizes *function keys* like fuser (/) to form
    conjuncts.
 
@@ -144,7 +144,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 		("kf" (set CnstID 39) (set CmpdCnstFlag 0) "ক্ষ")
 		("zf" (set CnstID 190) (set CmpdCnstFlag 0) "্য")
 		("rr" (set CnstID 187) (set CmpdCnstFlag 1) "রর")
-		("gg" (set CnstID 188) (set CmpdCnstFlag 1) (set Cnst1 3) (set Cnst2 3) "জ্ঞ")
+		("gg" (set CnstID 188) (set CmpdCnstFlag 1) "জ্ঞ")
 	)
 	(kar
 		("o" "")
@@ -402,7 +402,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 (state
 	(init
-		(t (set CmpdCnstFlag 0) (set Fflag 0) (set Cnst2 0) (set ALTERNATE 0) (set Cnst1 0) (set Cnst3 0) (set Cnst4 0) (set CnstID 0) (set SLASH 0) (set KAR 0) (set CnstBufr 0))
+		(t (set CmpdCnstFlag 0) (set Fflag 0) (set Cnst2 0) (set ALTERNATE 0) (set Cnst1 0) (set Cnst3 0) (set Cnst4 0) (set CnstID 0) (set SLASH 0) (set KAR 0) (set CnstBufr 0) (set just_fused 0))
 		(diacritic (commit)  (shift shor_state))
 		(fuser
 			(cond
@@ -434,7 +434,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 		(backspace)
 	)
 	(shor_state
-		(t (set CmpdCnstFlag 0) (set Fflag 0) (set Cnst2 0) (set ALTERNATE 0) (set Cnst1 0) (set Cnst3 0) (set Cnst4 0) (set CnstID 0) (set SLASH 0) (set KAR 0) (set CnstBufr 0))
+		(t (set CmpdCnstFlag 0) (set Fflag 0) (set Cnst2 0) (set ALTERNATE 0) (set Cnst1 0) (set Cnst3 0) (set Cnst4 0) (set CnstID 0) (set SLASH 0) (set KAR 0) (set CnstBufr 0) (set just_fused 0))
 		(diacritic  )
 		(fuser
 			(cond
@@ -476,7 +476,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 		;; কারণ, যাতে বিরামের মাঝে পৃথায়ক ব্যবহার করা যায়।
 		(kar
 			(cond
-				( (& (| (= Cnst1 27) (= Cnst1 187)) (= KAR 1)) (move @-) (move @-) (move @-) (insert "‍") (move @>) (set KAR 0) )  ;; র, রর ইত্যাদিতে অ্যা কার দেওয়ার জন্য
+				( (& (| (= Cnst1 27) (= Cnst1 187)) (= KAR 1)) (move @-) (move @-) (move @-) (insert "‍") (move @>) (set KAR 2) )  ;; র, রর ইত্যাদিতে অ্যা কার দেওয়ার জন্য
 			)
 			(cond
 				((= CnstBufr 1) (shift shor_state))
@@ -508,6 +508,9 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 			)
 
 			(cond
+				((& (= Cnst2 188)(= Cnst1 32)) (delete cstm2) (delete @-3) (insert "গঘ"))
+				((& (= Cnst2 188)(= Cnst1 189)) (delete cstm2) (delete @-3) (insert "গ্‌গ"))
+				((& (= Cnst2 5)(= Cnst1 32)) (delete cstm2) (delete @-1) (insert "নঘ"))
 				((& (= Cnst2 187)(= Cnst1 187)) (delete cstm2) (delete @-2) (insert "রররর") (reset_cnst_buffer_after_cnjnct))
 				((& (= Cnst2 187)(= Cnst1 189)) (delete cstm2) (delete @-2) (insert "রড়") (set CnstID 191) (reset_cnst_buffer_after_cnjnct))
 				((& (= Cnst2 191)(= Cnst1 189)) (delete cstm2) (delete @-2) (insert "রঢ়") (reset_cnst_buffer_after_cnjnct))
@@ -517,86 +520,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 		)
 		(fuser
 			(cond
-				( (& (> CnstBufr 1)(= FuserID 1))
-					(cond
-						((& (= Cnst2 1) (= Cnst1 2)) (move cstm1) (delete cstm2) (delete @-) (insert "ক্ষ") (set CnstID 39) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 1) (= Cnst1 30)) (move cstm2) (insert ?্) (move @>) (delete @-) (set CnstID 39) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 3) (= Cnst1 15)) (move cstm1) (delete cstm2) (delete @-) (insert "গ্‌ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 3) (= Cnst1 23)) (move cstm1) (delete cstm2) (delete @-) (insert "গ্‌ব") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 15) (= Cnst1 20)) (move cstm1) (delete cstm2) (delete @-) (insert "ণ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 16) (= Cnst1 11)) (move cstm1) (delete cstm2) (delete @-) (insert "ট্ট") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 18) (= Cnst1 3)) (move cstm1) (delete cstm2) (delete @-) (insert "দ্‌গ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 18) (= Cnst1 4)) (move cstm1) (delete cstm2) (delete @-) (insert "দ্‌ঘ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 18) (= Cnst1 13)) (move cstm1) (delete cstm2) (delete @-) (insert "ড্ড") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 20) (= Cnst1 6)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্চ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 20) (= Cnst1 7)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্ছ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 20) (= Cnst1 8)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্জ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 20) (= Cnst1 9)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্ঝ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst2 20) (= Cnst1 15)) (move cstm1) (delete cstm2) (delete @-) (insert "ণ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 28) (= Cnst1 24)) (move cstm1) (delete cstm2) (delete @-) (insert "ল্‌ভ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 30) (= Cnst1 20)) (move cstm1) (delete cstm2) (delete @-) (insert "ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 34) (= Cnst1 3)) (move cstm1) (delete cstm2) (delete @-) (insert "ড়্‌গ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 39) (= Cnst1 20)) (move cstm1) (delete cstm2) (delete @-3) (insert "ক্ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst2 27) (= Cnst1 26)) (move cstm1) (form_jo_phola) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						(1 (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct) )
-					)
-				)
-				( (& (> CnstBufr 2)(= FuserID 2))
-					(cond
-						((& (= Cnst3 1) (= Cnst2 2) (= Cnst1 15)) (move cstm1) (delete cstm3) (delete @-) (insert "ক্ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 1) (= Cnst2 2) (= Cnst1 20)) (move cstm1) (delete cstm3) (delete @-) (insert "ক্ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 5) (= Cnst2 1) (= Cnst1 2)) (move cstm1) (delete cstm3) (delete @-) (insert "ঙ্ক্ষ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 5) (= Cnst2 1) (= Cnst1 16)) (move cstm1) (delete cstm3) (delete @-) (insert "ঙ্‌ক্ত") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-
-						;; SMALLER GROUP SUPPORT
-						((& (= Cnst3 1) (= Cnst2 2) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ক্ষ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 3) (= Cnst2 15) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "গ্‌ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 3) (= Cnst2 23) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "গ্‌ব") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 15) (= Cnst2 20) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ণ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 16) (= Cnst2 11) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ট্ট") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 18) (= Cnst2 3) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "দ্‌গ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 18) (= Cnst2 4) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "দ্‌ঘ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 18) (= Cnst2 13) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ড্ড") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 20) (= Cnst2 6) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্চ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 20) (= Cnst2 7) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্ছ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 20) (= Cnst2 8) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্জ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 20) (= Cnst2 9) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্ঝ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-						((& (= Cnst3 20) (= Cnst2 15) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ণ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 28) (= Cnst2 24) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ল্‌ভ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 30) (= Cnst2 20) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 34) (= Cnst2 3) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ড়্‌গ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 39) (= Cnst2 20) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-3) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-						((& (= Cnst3 27) (= Cnst2 26) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
-
-
-
-						(1 (move cstm3) (insert ?্) (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct) )
-					)
-				)
-				( (& (> CnstBufr 3)(= FuserID 3))
+				( (& (> CnstBufr 3) (| (= FuserID 3)(= FuserID 5) ) )
 					(cond
 						;; SMALL GROUP SUPPORT
 						((& (= Cnst4 1) (= Cnst3 2) (= Cnst2 15) (> Cnst1 0)) (move cstm2) (delete cstm4) (delete @-) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
@@ -634,40 +558,116 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 						((& (= Cnst4 39) (= Cnst3 20) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert ?্) (move cstm3) (delete cstm4) (delete @-3) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
-						((& (= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= just_fused 0) (= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
 						(1 (move cstm4) (insert ?্) (move cstm3) (insert ?্) (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 					)
+					(set just_fused 1)
+					(cond ;; buffer size 4
+						((= FuserID 5) (insert "/") (shift slash_state))
+					)
 				)
+				( (& (> CnstBufr 2) (| (= FuserID 2)(= FuserID 3)(= FuserID 5) ) )
+					(cond
+						((& (= Cnst3 1) (= Cnst2 2) (= Cnst1 15)) (move cstm1) (delete cstm3) (delete @-) (insert "ক্ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 1) (= Cnst2 2) (= Cnst1 20)) (move cstm1) (delete cstm3) (delete @-) (insert "ক্ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 5) (= Cnst2 1) (= Cnst1 2)) (move cstm1) (delete cstm3) (delete @-) (insert "ঙ্ক্ষ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 5) (= Cnst2 1) (= Cnst1 16)) (move cstm1) (delete cstm3) (delete @-) (insert "ঙ্‌ক্ত") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+
+						;; SMALLER GROUP SUPPORT
+						((& (= Cnst3 1) (= Cnst2 2) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ক্ষ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 3) (= Cnst2 15) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "গ্‌ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 3) (= Cnst2 23) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "গ্‌ব") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 15) (= Cnst2 20) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ণ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 16) (= Cnst2 11) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ট্ট") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 18) (= Cnst2 3) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "দ্‌গ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 18) (= Cnst2 4) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "দ্‌ঘ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 18) (= Cnst2 13) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ড্ড") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 20) (= Cnst2 6) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্চ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 20) (= Cnst2 7) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্ছ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 20) (= Cnst2 8) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্জ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 20) (= Cnst2 9) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ঞ্ঝ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst3 20) (= Cnst2 15) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ণ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 28) (= Cnst2 24) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ল্‌ভ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 30) (= Cnst2 20) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 34) (= Cnst2 3) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "ড়্‌গ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst3 39) (= Cnst2 20) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-3) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= just_fused 0) (= Cnst3 27) (= Cnst2 26) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+
+
+						(1 (move cstm3) (insert ?্) (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct) )
+					)
+					(set just_fused 1)
+					(cond ;; buffer size 3
+						((= FuserID 5) (insert "//") (shift slash_state))
+						((= FuserID 3) (insert "/") (shift slash_state))
+					)
+				)
+				( (& (> CnstBufr 1) (| (= FuserID 1)(= FuserID 2)(= FuserID 3)(= FuserID 5) ) )
+					(cond
+						((& (= Cnst2 1) (= Cnst1 2)) (move cstm1) (delete cstm2) (delete @-) (insert "ক্ষ") (set CnstID 39) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 1) (= Cnst1 30)) (move cstm2) (insert ?্) (move @>) (delete @-) (set CnstID 39) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 3) (= Cnst1 15)) (move cstm1) (delete cstm2) (delete @-) (insert "গ্‌ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 3) (= Cnst1 23)) (move cstm1) (delete cstm2) (delete @-) (insert "গ্‌ব") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 15) (= Cnst1 20)) (move cstm1) (delete cstm2) (delete @-) (insert "ণ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 16) (= Cnst1 11)) (move cstm1) (delete cstm2) (delete @-) (insert "ট্ট") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 18) (= Cnst1 3)) (move cstm1) (delete cstm2) (delete @-) (insert "দ্‌গ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 18) (= Cnst1 4)) (move cstm1) (delete cstm2) (delete @-) (insert "দ্‌ঘ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 18) (= Cnst1 13)) (move cstm1) (delete cstm2) (delete @-) (insert "ড্ড") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 20) (= Cnst1 6)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্চ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 20) (= Cnst1 7)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্ছ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 20) (= Cnst1 8)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্জ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 20) (= Cnst1 9)) (move cstm1) (delete cstm2) (delete @-) (insert "ঞ্ঝ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= Cnst2 20) (= Cnst1 15)) (move cstm1) (delete cstm2) (delete @-) (insert "ণ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 28) (= Cnst1 24)) (move cstm1) (delete cstm2) (delete @-) (insert "ল্‌ভ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 30) (= Cnst1 20)) (move cstm1) (delete cstm2) (delete @-) (insert "ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 34) (= Cnst1 3)) (move cstm1) (delete cstm2) (delete @-) (insert "ড়্‌গ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= Cnst2 39) (= Cnst1 20)) (move cstm1) (delete cstm2) (delete @-3) (insert "ক্ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						((& (= just_fused 0) (= Cnst2 27) (= Cnst1 26)) (move cstm1) (form_jo_phola) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+
+						(1 (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct) )
+					)
+					(set just_fused 1)
+					(cond ;; buffer size 2
+						((= FuserID 5) (insert "///") (shift slash_state))
+						((= FuserID 3) (insert "//") (shift slash_state))
+						((= FuserID 2) (insert "/") (shift slash_state))
+					)
+				)
+
+
 				( (& (= CnstBufr 1)(= FuserID 1)) ;; প্রথম ব্যঞ্জনের পরেই ফিউজ়ার চাপলে কী হবে?
 					(cond
 						((= Cnst1 16) (delete cstm1) (delete @-) (insert "ৎ") (shift init))
-						((= Cnst1 2) (delete cstm1) (delete @-) (insert "কহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 1) (set Cnst1 32))
-						((&(= Cnst1 4) (= Fflag 0)) (delete cstm1) (delete @-) (insert "গহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 3) (set Cnst1 32))
-						((&(= Cnst1 5) (= Fflag 0)) (delete cstm1) (delete @-) (insert "নগ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 20) (set Cnst1 3))
-						((&(= Cnst1 7) (= Fflag 0)) (delete cstm1) (delete @-) (insert "চহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 6) (set Cnst1 32))
-						((&(= Cnst1 9) (= Fflag 0)) (delete cstm1) (delete @-) (insert "জহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 8) (set Cnst1 32))
-						((&(= Cnst1 17) (= Fflag 0)) (delete cstm1) (delete @-) (insert "তহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 16) (set Cnst1 32))
-						((&(= Cnst1 19) (= Fflag 0)) (delete cstm1) (delete @-) (insert "দহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 18) (set Cnst1 32))
-						((&(= Cnst1 22) (= Fflag 0)) (delete cstm1) (delete @-) (insert "পহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 21) (set Cnst1 32))
-						((&(= Cnst1 29) (= Fflag 0)) (delete cstm1) (delete @-) (insert "সহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 31) (set Cnst1 32))
-						((&(= Cnst1 188) (= Fflag 0)) (delete cstm1) (delete @-3) (insert "গগ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 3) (set Cnst1 3))
 						(1 (commit)(shift init))
 					)
 				)
 				((&(= FuserID 4)(> CnstBufr 1))
 					(cond
 						((= Cnst1 16) (delete cstm1) (delete @-) (insert "ৎ") (shift init))
-						((= Cnst1 2) (delete cstm1) (delete @-) (insert "কহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 1) (set Cnst1 32))
-						((&(= Cnst1 4) (= Fflag 0)) (delete cstm1) (delete @-) (insert "গহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 3) (set Cnst1 32))
-						((&(= Cnst1 5) (= Fflag 0)) (delete cstm1) (delete @-) (insert "নগ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 20) (set Cnst1 3))
-						((&(= Cnst1 7) (= Fflag 0)) (delete cstm1) (delete @-) (insert "চহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 6) (set Cnst1 32))
-						((&(= Cnst1 9) (= Fflag 0)) (delete cstm1) (delete @-) (insert "জহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 8) (set Cnst1 32))
-						((&(= Cnst1 17) (= Fflag 0)) (delete cstm1) (delete @-) (insert "তহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 16) (set Cnst1 32))
-						((&(= Cnst1 19) (= Fflag 0)) (delete cstm1) (delete @-) (insert "দহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 18) (set Cnst1 32))
-						((&(= Cnst1 22) (= Fflag 0)) (delete cstm1) (delete @-) (insert "পহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 21) (set Cnst1 32))
-						((&(= Cnst1 29) (= Fflag 0)) (delete cstm1) (delete @-) (insert "সহ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 31) (set Cnst1 32))
-						((&(= Cnst1 188) (= Fflag 0)) (delete cstm1) (delete @-3) (insert "গগ") (move @-) (mark cstm2) (move @>) (mark cstm1) (set CnstBufr 2) (set Cnst2 3) (set Cnst1 3))
 						(1 (delete @-2) (insert "ঁ") (shift shor_state))
 					)
 				)
@@ -732,7 +732,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 		(lowercaseIdentity (move @-) (delete @-) (move @>) (shift blind_state2))
 		(uppercaseIdentity (move @-) (delete @-) (move @>) (shift blind_state2))
 		(digitsIdentity (move @-) (delete @-) (move @>) (shift blind_state2))
-		(symbolsIdentity)
+		(symbolsIdentity (move @-) (delete @-) (move @>) (shift blind_state2))
 		(prithayok (move @-) (delete @-) (move @>) (shift blind_state2))
 		(blinder)
 		(symbolsNoIdentity (move @-) (delete @-) (move @>) (shift blind_state2))
@@ -795,7 +795,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 						((& (= Cnst2 39) (= Cnst1 20)) (move cstm1) (delete cstm2) (delete @-3) (insert "ক্ষ্ণ") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
-						((& (= Cnst2 27) (= Cnst1 26)) (move cstm1) (form_jo_phola) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= just_fused 0) (= Cnst2 27) (= Cnst1 26)) (move cstm1) (form_jo_phola) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
 						(1 (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct) )
 					)
@@ -837,7 +837,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 						((& (= Cnst3 39) (= Cnst2 20) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-3) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
-						((& (= Cnst3 27) (= Cnst2 26) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= just_fused 0) (= Cnst3 27) (= Cnst2 26) (> Cnst1 0)) (move cstm2) (delete cstm3) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
 
 
@@ -882,7 +882,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 						((& (= Cnst4 39) (= Cnst3 20) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert ?্) (move cstm3) (delete cstm4) (delete @-3) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
-						((& (= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (= just_fused 0) (= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
 						(1 (move cstm4) (insert ?্) (move cstm3) (insert ?্) (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 					)
@@ -893,22 +893,22 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 				)
 
 				((& (= CnstBufr 2) (= FuserID 2))
-					(shift init)
+					(delete @-) (insert "ঁ") (shift init)
 				)
 				((& (= CnstBufr 2) (= FuserID 3))
-					(insert "/") (shift init)
+					(delete @-) (insert "ঁ") (insert "/") (shift slash_state)
 				)
 				((& (= CnstBufr 2) (= FuserID 5))
-					(insert "//") (shift slash_state)
+					(delete @-) (insert "ঁ") (insert "//") (shift slash_state)
 				)
 				((& (= CnstBufr 3) (= FuserID 3))
-					(shift init)
+					(delete @-) (insert "ঁ") (shift init)
 				)
 				((& (= CnstBufr 3) (= FuserID 5))
-					(insert "/") (shift slash_state)
+					(delete @-) (insert "ঁ") (insert "/") (shift slash_state)
 				)
 				((& (= CnstBufr 4) (= FuserID 5))
-					(shift slash_state)
+					(delete @-) (insert "ঁ") (shift slash_state)
 				)
 			)
 		)
@@ -919,6 +919,9 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 (macro
 	(reset_cnst_buffer_after_cnjnct
 		(move @>) (mark cstm1) (mark cstm2) (mark cstm3) (mark cstm4) (set Cnst1 CnstID) (set Cnst2 0) (set Cnst3 0) (set Cnst4 0) (set CnstBufr 1)
+		(cond
+			((&(= Cnst1 27)(= KAR 2)) (move @-) (move @-) (move @-) (delete @-)(move @>))
+		)
 	)
 	(form_jo_phola
 		(cond

@@ -502,7 +502,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 					(move cstm3) (mark cstm4) (move cstm2) (mark cstm3) (move cstm1) (mark cstm2) (move @>) (mark cstm1)
 				)
 				((= CnstBufr 4)
-					(set Cnst4 Cnst3) (set Cnst3 Cnst2) (set Cnst2 Cnst1) (set Cnst1 CnstID) (set CnstBufr 4)
+					(set Cnst4 Cnst3) (set Cnst3 Cnst2) (set Cnst2 Cnst1) (set Cnst1 CnstID) (set CnstBufr 5)
 					(move cstm3) (mark cstm4) (move cstm2) (mark cstm3) (move cstm1) (mark cstm2) (move @>) (mark cstm1)
 				)
 			)
@@ -558,7 +558,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 						((& (= Cnst4 39) (= Cnst3 20) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert ?্) (move cstm3) (delete cstm4) (delete @-3) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
-						((& (= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (| (& (= just_fused 1)(> CnstBufr 4) )(= just_fused 0) )(= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
 						(1 (move cstm4) (insert ?্) (move cstm3) (insert ?্) (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 					)
@@ -719,7 +719,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 				((& (= CnstBufr 3) (= FuserID 5))
 					(insert "/") (shift slash_state)
 				)
-				((& (= CnstBufr 4) (= FuserID 5))
+				((& (> CnstBufr 3) (= FuserID 5))
 					(shift slash_state)
 				)
 			)
@@ -882,7 +882,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 						((& (= Cnst4 39) (= Cnst3 20) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert ?্) (move cstm3) (delete cstm4) (delete @-3) (insert "ক্ষ্ণ") (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
-						((& (= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
+						((& (| (= just_fused 0)(> CnstBufr 4) )(= Cnst4 27) (= Cnst3 26) (> Cnst2 0) (> Cnst1 0)) (move cstm2) (insert "্") (move cstm3) (delete cstm4) (delete @-) (insert "র‍্য") (insert "্") (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 
 						(1 (move cstm4) (insert ?্) (move cstm3) (insert ?্) (move cstm2) (insert ?্) (move @>) (delete @-) (reset_cnst_buffer_after_cnjnct))
 					)
@@ -907,7 +907,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 				((& (= CnstBufr 3) (= FuserID 5))
 					(delete @-) (insert "ঁ") (insert "/") (shift slash_state)
 				)
-				((& (= CnstBufr 4) (= FuserID 5))
+				((& (> CnstBufr 3) (= FuserID 5))
 					(delete @-) (insert "ঁ") (shift slash_state)
 				)
 			)

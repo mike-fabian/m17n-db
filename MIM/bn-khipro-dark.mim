@@ -509,7 +509,7 @@ PLEASE READ THE DOCUMENTATION ON OUR WEBSITE TO BEST USE THE LAYOUT.
 
 			(cond
 				((& (= Cnst2 188)(= Cnst1 32)) (delete cstm2) (delete @-3) (insert "গঘ") (mark cstm1) (move @-) (mark cstm2) (move @>) (set Cnst2 3) (set Cnst1 4) )
-				((& (= Cnst2 188)(= Cnst1 189)) (delete cstm2) (delete @-3) (insert "গ্‌গ") (set Cnst1 3) (reset_cnst_buffer_after_cnjnct))
+				((& (= Cnst2 188)(= Cnst1 189)) (delete cstm2) (delete @-3) (insert "গ্‌গ") (set CnstID 3) (reset_cnst_buffer_after_cnjnct))
 				((& (= Cnst2 5)(= Cnst1 32)) (delete cstm2) (delete @-1) (insert "নঘ") (mark cstm1) (move @-) (mark cstm2) (move @>) (set Cnst2 20) (set Cnst1 4) )
 				((& (= Cnst2 187)(= Cnst1 187)) (delete cstm2) (delete @-2) (insert "রররর") (reset_cnst_buffer_after_cnjnct))
 				((& (= Cnst2 187)(= Cnst1 189)) (delete cstm2) (delete @-2) (insert "রড়") (set CnstID 191) (reset_cnst_buffer_after_cnjnct))
